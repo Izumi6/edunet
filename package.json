@@ -1,0 +1,13 @@
+{
+  "name": "educat-pbl",
+  "version": "1.0.0",
+  "description": "eDuCAT - Online Learning Platform with Supabase PostgreSQL",
+  "private": true,
+  "scripts": {
+    "start": "echo 'Deploy to Vercel with: vercel'",
+    "setup-db": "node setup_supabase.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
+}

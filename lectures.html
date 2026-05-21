@@ -1,0 +1,305 @@
+<!doctype html>
+<html>
+
+<head>
+
+<link href=style.css rel=stylesheet type=text/css>
+
+<title>
+eDuCAT.STUDY MATERIAL
+</title>
+
+<style>
+.subject{font-size:20px;text-align:left}
+.margin{height:100%;width:200px;position:fixed;background-color:white;overflow:auto;margin-left:0px}
+.body{margin-left:200px}
+.video-placeholder {
+  display:inline-block;
+  width:280px;
+  height:180px;
+  background:#333;
+  color:white;
+  text-align:center;
+  line-height:180px;
+  font-size:16px;
+  font-weight:bold;
+  border-radius:5px;
+  cursor:pointer;
+}
+.video-placeholder:hover { background:#555; }
+</style>
+
+<script language=javascript>
+function showTime()
+{
+var d,h,m,s,time
+d=new Date()
+
+h=d.getHours()
+m=d.getMinutes()
+s=d.getSeconds()
+
+
+
+h=h<10?"0"+h:h
+m=m<10?"0"+m:m
+s=s<10?"0"+s:s
+section="AM"
+
+
+if(h>=12)
+{
+section="PM"
+}
+
+
+if(h>12)
+{
+h=h-12
+}
+
+time=h+" : "+m+" : "+s+" "+section
+document.getElementsByTagName('h2')[2].innerText=d.toDateString()+" / "+time
+setTimeout(showTime,1000)
+}
+</script>
+
+</head>
+
+<body bgcolor=lightcyan class=bg onload=showTime()>
+
+<div class=margin>
+
+<ul><h2>LECTURES</h2>
+<hr>
+<li class=subject><a href=#lecenggphy>ENGINEERING PHYSICS</a></li>
+<hr>
+<li class=subject><a href=#lecenggem>ENGINEERING MECHANICS</a></li>
+<hr>
+<li class=subject><a href=#lecenggsme>SYSTEM IN MECHANICAL ENGINEERING</a></li>
+<hr>
+<li class=subject><a href=#lecenggbxe>BASIC ELECTRONICS ENGINEERING</a></li>
+<hr>
+<li class=subject><a href=#lecenggmaths1>ENGINEERING MATHEMATICS PART:I</a></li>
+<hr>
+</ul>
+<br>
+<ul class=ul><h2>NOTES</h2>
+<hr>
+<li class=subject><a href=#notesenggphy>ENGINEERING PHYSICS</a></li>
+<hr>
+<li class=subject><a href=#notesenggem>ENGINEERING MECHANICS</a></li>
+<hr>
+<li class=subject><a href=#notesggsme>SYSTEM IN MECHANICAL ENGINEERING</a></li>
+<hr>
+<li class=subject><a href=#notesenggbxe>BASIC ELECTRONICS ENGINEERING</a></li>
+<hr>
+<li class=subject><a href=#notesenggmaths1>ENGINEERING MATHEMATICS PART:I</a></li>
+<hr>
+</ul>
+
+
+
+</div>
+
+<div class=body>
+
+
+<br>
+<header class=header1>
+<u><h2 id="titletime"></h2></u>
+<img src=logo.jpg alt=eDuCATlogo id="logo">
+
+<ul>
+
+<li class=title><a href=eDuCAT.html>home</a></li>
+<li  class=title><a href=courses.html>courses</a></li>
+<li  class=title><a href=lectures.html>study material</a></li>
+
+</ul>
+
+<img src=logo.jpg alt=eDuCATlogo id="logo">
+<u><h2 id="titletime"></h2></u>
+</header>
+<br>
+<br>
+<br>
+<br>
+
+<h1 class="h1">STUDY MATERIAL</h1>
+<p id="para1">Here you can get easy and quick access to all the <b>study material</b> present here.
+</p>
+<p id="para1">Here's a list of the video lectures and notes available with us at present
+
+
+<hr>
+<br><br>
+<h1 class="h1">LECTURES</h1>
+
+<h1 id="lecenggphy" class="h1lec">engineering physics (lectures)</h1>
+
+<ul>
+
+<li class="line"><img src=phyunit1lec.jpg class="lecimg" alt="Unit 1 Lecture"></li>
+<li class="line"><img src=phyunit2lec.jpg class="lecimg" alt="Unit 2 Lecture"></li>
+<li class="line"><img src=phyunit3lec.jpg class="lecimg" alt="Unit 3 Lecture"></li>
+<li class="line"><img src=phyunit4lec.jpg class="lecimg" alt="Unit 4 Lecture"></li>
+<li class="line"><img src=phyunit5lec.jpg class="lecimg" alt="Unit 5 Lecture"></li>
+<li class="line"><img src=phyunit6lec.jpg class="lecimg" alt="Unit 6 Lecture"></li>
+
+
+</ul>
+<hr>
+
+
+<ul>
+
+<br><br>
+
+<h1 id="lecenggem" class="h1lec">engineering mechanics (lectures)</h1>
+
+<ul>
+
+<li class="line"><img src=emunit1lec.jpg class="lecimg" alt="Unit 1 Lecture"></li>
+<li class="line"><img src=emunit2lec.jpg class="lecimg" alt="Unit 2 Lecture"></li>
+<li class="line"><img src=emunit3lec.jpg class="lecimg" alt="Unit 3 Lecture"></li>
+<li class="line"><img src=emunit4lec.jpg class="lecimg" alt="Unit 4 Lecture"></li>
+<li class="line"><img src=emunit5lec.jpg class="lecimg" alt="Unit 5 Lecture"></li>
+<li class="line"><img src=emunit6lec.jpg class="lecimg" alt="Unit 6 Lecture"></li>
+
+
+</ul>
+<hr>
+
+<br><br>
+
+<h1 id="lecenggsme" class="h1lec">system in mechanical engineering (lectures)</h1>
+
+<ul>
+
+<li class="line"><img src=smeunit1lec.jpg class="lecimg" alt="Unit 1 Lecture"></li>
+<li class="line"><img src=smeunit2lec.jpg class="lecimg" alt="Unit 2 Lecture"></li>
+<li class="line"><img src=smeunit3lec.jpg class="lecimg" alt="Unit 3 Lecture"></li>
+<li class="line"><img src=smeunit4lec.jpg class="lecimg" alt="Unit 4 Lecture"></li>
+<li class="line"><img src=smeunit5lec.jpg class="lecimg" alt="Unit 5 Lecture"></li>
+<li class="line"><img src=smeunit6lec.jpg class="lecimg" alt="Unit 6 Lecture"></li>
+
+
+</ul>
+<hr>
+
+
+<br><br>
+
+<h1 id="lecenggbxe" class="h1lec">basic electronics engineering (lectures)</h1>
+
+<ul>
+
+<li class="line"><img src=bxeunit1lec.jpg class="lecimg" alt="Unit 1 Lecture"></li>
+<li class="line"><img src=bxeunit2lec.jpg class="lecimg" alt="Unit 2 Lecture"></li>
+<li class="line"><img src=bxeunit3lec.jpg class="lecimg" alt="Unit 3 Lecture"></li>
+<li class="line"><img src=bxeunit4lec.jpg class="lecimg" alt="Unit 4 Lecture"></li>
+<li class="line"><img src=bxeunit5lec.jpg class="lecimg" alt="Unit 5 Lecture"></li>
+<li class="line"><img src=bxeunit6lec.jpg class="lecimg" alt="Unit 6 Lecture"></li>
+
+
+</ul>
+<hr>
+
+
+<br><br>
+
+<h1 id="lecenggmaths1" class="h1lec">engineering mathematics part:i (lectures)</h1>
+
+<ul>
+
+<li class="line"><img src=maths1unit1lec.jpg class="lecimg" alt="Unit 1 Lecture"></li>
+<li class="line"><img src=maths1unit2lec.jpg class="lecimg" alt="Unit 2 Lecture"></li>
+<li class="line"><img src=maths1unit3lec.jpg class="lecimg" alt="Unit 3 Lecture"></li>
+<li class="line"><img src=maths1unit4lec.jpg class="lecimg" alt="Unit 4 Lecture"></li>
+<li class="line"><img src=maths1unit5lec.jpg class="lecimg" alt="Unit 5 Lecture"></li>
+<li class="line"><img src=maths1unit6lec.jpg class="lecimg" alt="Unit 6 Lecture"></li>
+
+
+</ul>
+<hr>
+
+
+
+<h1 class="h1">NOTES</h1>
+<h1 id="notesenggphy" class="h1lec">engineering physics (notes)</h1>
+<form name=enggphyscis>
+
+<a href=bio.pdf><img src=unit1.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit2.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit3.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit4.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit5.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit6.jpeg class=pdf></a>
+
+
+</form>
+<hr>
+
+<h1 id="notesenggem" class="h1lec">engineering mechanics (notes)</h1>
+<form name=enggmechanics>
+
+<a href=bio.pdf><img src=pdfunit1.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit2.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit3.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit4.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit5.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit6.jpg class=pdf></a>
+
+
+</form>
+<hr>
+
+<h1 id="notesenggsme" class="h1lec">system in mechanical engineering (notes)</h1>
+<form name=enggsme>
+
+<a href=bio.pdf><img src=unit1.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit2.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit3.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit4.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit5.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit6.jpeg class=pdf></a>
+
+
+</form>
+<hr>
+
+<h1 id="notesenggbxe" class="h1lec">basic electronics engineering (notes)</h1>
+<form name=enggbxe>
+
+<a href=bio.pdf><img src=pdfunit1.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit2.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit3.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit4.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit5.jpg class=pdf></a>
+<a href=bio.pdf><img src=pdfunit6.jpg class=pdf></a>
+
+
+</form>
+<hr>
+
+<h1 id="notesenggmaths1" class="h1lec">engineering mathematics part:i (notes)</h1>
+<form name=enggmaths1>
+
+<a href=bio.pdf><img src=unit1.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit2.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit3.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit4.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit5.jpg class=pdf></a>
+<a href=bio.pdf><img src=unit6.jpeg class=pdf></a>
+
+
+</form>
+<hr>
+
+
+
+</div>
+
+</body>
+</html>

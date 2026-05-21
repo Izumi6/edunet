@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <style media="screen">
+        @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+  
+.container {
+            display: flex;
+            border-radius: 48px;
+            width: auto;
+            padding: 1em 2em;
+            margin-top:70px;
+            margin-left:43px;
+            position:fixed
+      
+}
+        .eyes {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: block;
+            background-color: #fff;
+            
+            border-radius: 50%;
+            border: 2px solid black;
+        }
+        .eyes:first-child {
+            z-index: 9;
+        }
+        .eyes::before {
+            content: "";
+            top: 50%;
+            left: 10px;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #000;
+            position: absolute;
+            box-sizing: border-box;
+        }
+
+.db-status {
+  background: #e8f5e9;
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 20px;
+  font-family: "comic sans ms";
+  font-size: 16px;
+}
+.db-status .badge {
+  background: #4CAF50;
+  color: white;
+  padding: 3px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.db-status .count {
+  font-weight: bold;
+  color: #2e7d32;
+}
+    </style>
+
+<script language=javascript>
+function showTime()
+{
+var d,h,m,s,time
+d=new Date()
+
+h=d.getHours()
+m=d.getMinutes()
+s=d.getSeconds()
+
+
+
+h=h<10?"0"+h:h
+m=m<10?"0"+m:m
+s=s<10?"0"+s:s
+section="AM"
+
+
+if(h>=12)
+{
+section="PM"
+}
+
+
+if(h>12)
+{
+h=h-12
+}
+
+time=h+" : "+m+" : "+s+" "+section
+document.getElementsByTagName('h2')[0].innerText=d.toDateString()+" / "+time
+setTimeout(showTime,1000)
+}
+
+// Check database connection
+async function checkDB() {
+  try {
+    const res1 = await fetch('/api/courses');
+    const courses = await res1.json();
+    const res2 = await fetch('/api/students');
+    const students = await res2.json();
+    
+    document.getElementById('db-status').innerHTML = `
+      <span class="badge">🔗 Supabase PostgreSQL Connected</span><br><br>
+      📚 <span class="count">${courses.length} Courses</span> available in database<br>
+      👨‍🎓 <span class="count">${students.length} Students</span> enrolled<br>
+      <small>Host: db.vgvldnlmmgszublfyiav.supabase.co | Database: postgres</small>
+    `;
+  } catch(e) {
+    document.getElementById('db-status').innerHTML = `<span style="color:red;">⚠️ Database offline</span>`;
+  }
+}
+</script>
+
+
+<link href=style.css rel=stylesheet type=text/css>
+
+<title>
+eDuCAT </title>
+
+</head>
+<body bgcolor= #E3EDF8 class="bg" onLoad="showTime(); checkDB();">
+<br>
+<header class=header>
+
+<u><h2 id="titletime"></h2></u>
+
+<img src=logo.jpg alt=eDuCATlogo id="logo"> 
+
+<ul>
+<li  class=title><a href=eDuCAT.html>home</a></li>
+<li  class=title><a href=courses.html>courses</a></li>
+<li  class=title><a href=lectures.html>study material</a></li>
+
+</ul>
+
+<img src=logo.jpg alt=eDuCATlogo id="logo">
+<u><h2 id="titletime1"></h2></u>
+</header>
+
+<br>
+<br>
+<br><br>
+<br>
+<br>
+
+<div id=line1>
+<img src=logo.jpg alt=eDuCATlogo id="logo1">
+<h1 id="h1">WELCOME <br>DEAR STUDENTS to<br><u>eDuCAT:The Online Learning Platform</u></h1>
+</div>
+
+
+<img src=cat.png class="cat">
+<div class="container">
+
+       <div class="eyes"></div>
+       <div class="eyes"></div>
+       </div>
+      
+
+<div align=right>
+<aside class=right>
+<p id="para1">Here one can get easily access to the<u> COURSES </u>and quick access to the<u> STUDY MATERIAL</u>
+ present on app at any time.
+</p> 
+<p id="para1"> "Unlock Your Potential: Explore Our Educat Resources!"
+
+Welcome to our educational hub, where curiosity meets knowledge and learning knows no bounds. Dive into a world of discovery, where each click opens new doors to enlightenment and empowerment.
+
+Discover captivating articles, engaging videos, and interactive quizzes tailored to ignite your curiosity and expand your mind. From history to science, literature to mathematics, there's something here for everyone.
+
+
+Join our vibrant community of learners and embark on a journey of discovery. Let's learn, grow, and inspire together!
+
+
+At Educat , our mission is to empower individuals of all ages to pursue their passion for learning and unlock their full potential. We strive to make education accessible, engaging, and inclusive, fostering a lifelong love for discovery and growth.
+
+
+Educat - Unlocking the Power of Education | About Us | Contact | Privacy Policy | Terms of Use
+
+</p>
+
+<div class="db-status" id="db-status">
+  ⏳ Connecting to Supabase Database...
+</div>
+
+
+
+    <script type="text/javascript">
+        document.querySelector("body").addEventListener("mousemove", eyeball);
+
+        function eyeball(event) {
+            const eyes = document.querySelectorAll(".eyes");
+            eyes.forEach((eye) => {
+                const x = eye.getBoundingClientRect().left + eye.clientWidth / 2;
+                const y = eye.getBoundingClientRect().top + eye.clientHeight / 2;
+                const radian = Math.atan2(event.pageX - x, event.pageY - y);
+                const rotate = radian * (180 / Math.PI) * -1 + 270;
+                eye.style.transform = `rotate(${rotate}deg)`;
+            });
+        }
+    </script>
+
+
+
+
+</body>
+</html>

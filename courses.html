@@ -1,0 +1,228 @@
+<!doctype html>
+<html>
+
+<head>
+
+<link href=style.css rel=stylesheet type=text/css>
+
+<title>
+eDuCAT.COURSES
+</title>
+
+<style>
+#loading { text-align:center; font-size:24px; padding:40px; font-family:"comic sans ms"; }
+.enroll-form { background:white; padding:20px; border-radius:10px; margin-top:10px; }
+.enroll-form input, .enroll-form select { width:100%; padding:8px; margin:5px 0; font-size:16px; }
+.enroll-form button { width:100%; padding:10px; font-size:18px; font-weight:bold; cursor:pointer; background:#4CAF50; color:white; border:none; border-radius:5px; }
+.enroll-form button:hover { background:#45a049; }
+.db-badge { background:#4CAF50; color:white; padding:5px 15px; border-radius:20px; font-size:14px; font-weight:bold; display:inline-block; margin:5px; }
+.student-count { color:#333; font-size:16px; font-weight:bold; text-align:center; margin:10px; }
+</style>
+
+
+<script language=javascript>
+function showTime()
+{
+var d,h,m,s,time
+d=new Date()
+
+h=d.getHours()
+m=d.getMinutes()
+s=d.getSeconds()
+
+
+
+h=h<10?"0"+h:h
+m=m<10?"0"+m:m
+s=s<10?"0"+s:s
+section="AM"
+
+
+if(h>=12)
+{
+section="PM"
+}
+
+
+if(h>12)
+{
+h=h-12
+}
+
+time=h+" : "+m+" : "+s+" "+section
+document.getElementsByTagName('h2')[0].innerText=d.toDateString()+" / "+time
+setTimeout(showTime,1000)
+}
+
+// Fetch courses from Supabase via API
+async function loadCourses() {
+  try {
+    const response = await fetch('/api/courses');
+    const courses = await response.json();
+    
+    const container = document.getElementById('courses-container');
+    container.innerHTML = '';
+    
+    courses.forEach(course => {
+      const li = document.createElement('li');
+      li.className = 'line';
+      li.innerHTML = `
+        <img src="${course.image_url}" alt="${course.name}" class="img"><br>
+        <div class="course">
+          <p class="decor">${course.name.toLowerCase()} batch ${course.batch}</p>
+          <p class="line">price:${Number(course.price).toLocaleString('en-IN')} INR</p>
+          <p class="line" id="price">${Number(course.original_price).toLocaleString('en-IN')} INR</p>
+          <span class="db-badge">📡 Supabase DB</span>
+          <br>
+          <button class="paybutton" onclick="showEnrollForm(${course.id}, '${course.name}')">Register for Course</button>
+        </div>
+      `;
+      container.appendChild(li);
+    });
+    
+    document.getElementById('loading').style.display = 'none';
+  } catch (err) {
+    document.getElementById('loading').innerText = 'Error loading courses. Please refresh.';
+    console.error('Error:', err);
+  }
+}
+
+// Show enrollment form
+function showEnrollForm(courseId, courseName) {
+  const formHtml = `
+    <div class="enroll-form" id="enrollForm">
+      <h3>Enroll in: ${courseName}</h3>
+      <input type="text" id="enrollName" placeholder="Enter your name" required>
+      <input type="email" id="enrollEmail" placeholder="Enter your email" required>
+      <input type="text" id="enrollMobile" placeholder="Mobile number" maxlength="10">
+      <button onclick="submitEnrollment(${courseId})">✅ Submit Enrollment</button>
+      <button onclick="document.getElementById('enrollForm').remove()" style="background:#f44336;margin-top:5px;">Cancel</button>
+    </div>
+  `;
+  
+  // Remove any existing form
+  const existing = document.getElementById('enrollForm');
+  if (existing) existing.remove();
+  
+  event.target.insertAdjacentHTML('afterend', formHtml);
+}
+
+// Submit enrollment to Supabase
+async function submitEnrollment(courseId) {
+  const name = document.getElementById('enrollName').value;
+  const email = document.getElementById('enrollEmail').value;
+  const mobile = document.getElementById('enrollMobile').value;
+  
+  if (!name || !email) {
+    alert('Please fill in name and email!');
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/students', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        mobile: mobile,
+        enrolled_course_id: courseId
+      })
+    });
+    
+    if (response.ok) {
+      alert(name + ' successfully registered for this course! ✅');
+      document.getElementById('enrollForm').remove();
+      loadStudentCount();
+    } else {
+      const err = await response.json();
+      alert('Error: ' + (err.error || 'Registration failed'));
+    }
+  } catch (err) {
+    alert('Network error. Please try again.');
+  }
+}
+
+// Load student count
+async function loadStudentCount() {
+  try {
+    const response = await fetch('/api/students');
+    const students = await response.json();
+    document.getElementById('student-count').innerText = '👨‍🎓 Total Enrolled Students: ' + students.length + ' (from Supabase DB)';
+  } catch(e) {}
+}
+
+function notification()
+{
+var a
+a=document.f1.otpbutton.value
+
+if(1>=0)
+{
+alert(123456)
+document.f1.otpbutton.value="Resend OTP"
+}
+}
+
+</script>
+
+
+</head>
+<body background=purple.jpg class="bg" onload="showTime(); loadCourses(); loadStudentCount();">
+<br>
+
+<header class=header id="fix">
+
+
+<u><h2 id="titletime"></h2></u>
+
+<img src=logo.jpg alt=eDuCATlogo id="logo">
+
+<ul>
+<li class=title><a href=eDuCAT.html>home</a></li>
+<li  class=title><a href=courses.html>courses</a></li>
+<li  class=title><a href=lectures.html>study material</a></li>
+</ul>
+
+<img src=logo.jpg alt=eDuCATlogo id="logo">
+
+<u><h2 id="titletime"></h2></u>
+</header>
+
+<br>
+<br>
+<br>
+<br>
+
+
+
+
+<h1 class="h1">COURSES</h1>
+
+
+<div id="white">
+<marquee>
+<p id="paramarquee"><u><img src=star.jpg height=30 width=30> THERE IS <mark>50%</mark> OFF ON ALL COURSES TILL<mark> 20<sup>th</sup>/ APRIL/2024.</mark><img src=star.jpg height=30 width=30></u></p>
+</marquee>
+</div>
+
+<p class="student-count" id="student-count">Loading students...</p>
+
+<p id="para1">Our courses are available at the most affordable costs so that no ones studies can be hamppered due to
+ financial conditions. So please take a look toward our courses and <b>Enroll</b> yourself into your favourite one.
+</p>
+<p id="para1">Our main goal is to atleast provide the basic eduation to every child for a bright future.</p>
+<p id="para1"><span class="db-badge">🔗 Connected to Supabase PostgreSQL</span> All courses are loaded dynamically from the database.</p>
+
+
+
+<br>
+
+<div id="loading">⏳ Loading courses from Supabase Database...</div>
+
+<ul id="courses-container">
+<!-- Courses will be loaded dynamically from Supabase -->
+</ul>
+
+</body>
+</html>
