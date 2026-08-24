@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduNet — Next-Gen Engineering & AI Learning Ecosystem</title>
+  <meta name="description" content="EduNet is an open-access interactive learning platform for AI/ML, Cloud Architecture, Systems Engineering, and Computer Science. Explore interactive curricula, algorithm visualizers, quizzes, and learning roadmaps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Glowing Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-badge">🎓</div>
+        <div class="brand-text">
+          <span class="brand-title">Edu<span class="gradient-text">Net</span></span>
+          <span class="brand-tag">v2.5 Pro</span>
+        </div>
+      </a>
+      
+      <nav class="nav-links">
+        <button class="nav-tab active" data-tab="catalog">📚 Courses</button>
+        <button class="nav-tab" data-tab="sandbox">⚡ Algo Sandbox</button>
+        <button class="nav-tab" data-tab="quizzes">📝 Skill Quizzes</button>
+        <button class="nav-tab" data-tab="vault">📑 Resource Vault</button>
+        <button class="nav-tab" data-tab="pathways">🚀 Career Pathways</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="user-pill" id="userPill">
+          <span class="user-avatar">S</span>
+          <span class="user-name">Suyash (Pro)</span>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-tab active" data-tab="catalog" onclick="switchMobileTab('catalog')">📚 Course Catalog</button>
+    <button class="mobile-tab" data-tab="sandbox" onclick="switchMobileTab('sandbox')">⚡ Algo Sandbox</button>
+    <button class="mobile-tab" data-tab="quizzes" onclick="switchMobileTab('quizzes')">📝 Skill Quizzes</button>
+    <button class="mobile-tab" data-tab="vault" onclick="switchMobileTab('vault')">📑 Resource Vault</button>
+    <button class="mobile-tab" data-tab="pathways" onclick="switchMobileTab('pathways')">🚀 Career Pathways</button>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-container">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span> Open-Access Engineering Academy
+      </div>
+      <h1 class="hero-title">
+        Master Computer Science &<br>
+        <span class="gradient-text-hero">Artificial Intelligence</span> Fast
+      </h1>
+      <p class="hero-desc">
+        Curated engineering curricula, interactive algorithm visualizers, technical roadmaps, and industry-grade certification quizzes — crafted for developers and AI researchers.
+      </p>
+
+      <!-- Global Search Bar -->
+      <div class="hero-search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Search courses, algorithms, concepts (e.g. Backprop, SNN, HDFS, B-Trees)..." autocomplete="off">
+        <button class="search-submit-btn" onclick="executeGlobalSearch()">Explore</button>
+      </div>
+
+      <!-- Live Metrics Ribbon -->
+      <div class="metrics-ribbon">
+        <div class="metric-item">
+          <span class="metric-value" id="countCourses">12</span>
+          <span class="metric-label">Curated Tracks</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-item">
+          <span class="metric-value">4.8k+</span>
+          <span class="metric-label">Active Learners</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-item">
+          <span class="metric-value">98.4%</span>
+          <span class="metric-label">Success Rate</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-item">
+          <span class="metric-value">150+</span>
+          <span class="metric-label">Interactive Quizzes</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Tabs -->
+  <main class="main-content-wrapper">
+
+    <!-- TAB 1: COURSE CATALOG -->
+    <section class="tab-view active" id="tab-catalog">
+      <div class="container">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <h2 class="section-title">Course Catalog & Tracks</h2>
+            <span class="section-count" id="courseCountBadge">12 Tracks</span>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="filter-pills" id="courseCategoryPills">
+            <button class="filter-pill active" data-filter="all">All Tracks</button>
+            <button class="filter-pill" data-filter="ai">AI & Machine Learning</button>
+            <button class="filter-pill" data-filter="cloud">Cloud & Security</button>
+            <button class="filter-pill" data-filter="systems">Core Systems & OS</button>
+            <button class="filter-pill" data-filter="dsa">DSA & Algorithms</button>
+            <button class="filter-pill" data-filter="embedded">IoT & Embedded</button>
+          </div>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="courses-grid" id="coursesGrid">
+          <!-- Rendered via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALGORITHM & CODE SANDBOX -->
+    <section class="tab-view" id="tab-sandbox">
+      <div class="container">
+        <div class="sandbox-layout">
+          
+          <!-- Left: Algorithm Selector & Controls -->
+          <div class="card glass-card sandbox-controls">
+            <div class="card-header">
+              <h3>⚡ Live Algo Visualizer</h3>
+              <span class="badge-cyan">Interactive</span>
+            </div>
+            <p class="card-desc">Select an algorithm to watch real-time step-by-step memory and execution state.</p>
+
+            <div class="input-group">
+              <label for="algoSelect">Select Algorithm</label>
+              <select id="algoSelect" onchange="loadAlgorithm(this.value)">
+                <option value="binarySearch">Binary Search (O(log n))</option>
+                <option value="bubbleSort">Sorting Visualizer (Quick/Bubble)</option>
+                <option value="dijkstra">Shortest Path Graph Traversal</option>
+                <option value="neuralPerceptron">Perceptron Decision Boundary</option>
+              </select>
+            </div>
+
+            <div class="input-group" style="margin-top: 14px;">
+              <label for="algoInputData">Input Array / Dataset</label>
+              <input type="text" id="algoInputData" value="4, 12, 19, 27, 35, 48, 56, 63, 78, 91">
+            </div>
+
+            <div class="input-group" style="margin-top: 14px;">
+              <label for="algoTargetValue">Target Search Key</label>
+              <input type="number" id="algoTargetValue" value="56">
+            </div>
+
+            <div class="sandbox-buttons">
+              <button class="btn-primary" id="runAlgoBtn" onclick="runAlgorithm()">▶ Run Visualization</button>
+              <button class="btn-ghost" onclick="resetAlgorithm()">↺ Reset</button>
+            </div>
+
+            <div class="complexity-box" id="algoComplexityBox">
+              <div class="comp-row"><span>Time Complexity:</span> <strong id="timeComp">O(log n)</strong></div>
+              <div class="comp-row"><span>Space Complexity:</span> <strong id="spaceComp">O(1)</strong></div>
+              <div class="comp-row"><span>Status:</span> <strong id="algoStatusText" style="color: var(--emerald);">Ready</strong></div>
+            </div>
+          </div>
+
+          <!-- Right: Visual Display Canvas -->
+          <div class="card glass-card sandbox-display">
+            <div class="card-header flex-between">
+              <h3 id="visualizerTitle">Binary Search Tree / Array State</h3>
+              <span class="step-indicator" id="stepIndicator">Step: 0</span>
+            </div>
+
+            <!-- Visualization Bars/Nodes Stage -->
+            <div class="visualizer-stage" id="visualizerStage">
+              <!-- Rendered via app.js -->
+            </div>
+
+            <!-- Execution Log Terminal -->
+            <div class="terminal-log-box">
+              <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">Execution Trace</span>
+              </div>
+              <div class="terminal-content" id="terminalOutput">
+                [0.00ms] Initialized visualization engine. Array length: 10 elements.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SKILL QUIZZES -->
+    <section class="tab-view" id="tab-quizzes">
+      <div class="container">
+        <div class="quiz-wrapper">
+          
+          <div class="card glass-card quiz-card" id="quizContainer">
+            <div class="quiz-header">
+              <div class="quiz-badge" id="quizTopicBadge">Artificial Intelligence</div>
+              <span class="quiz-progress-text" id="quizProgressText">Question 1 of 5</span>
+            </div>
+
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+            </div>
+
+            <h3 class="quiz-question" id="quizQuestion">
+              Which optimization algorithm uses adaptive learning rates for each parameter by calculating first and second moments?
+            </h3>
+
+            <div class="quiz-options" id="quizOptions">
+              <!-- Options rendered via app.js -->
+            </div>
+
+            <div class="quiz-feedback hidden" id="quizFeedback">
+              <div class="feedback-icon" id="feedbackIcon">💡</div>
+              <div class="feedback-text" id="feedbackText">Explanation here...</div>
+            </div>
+
+            <div class="quiz-footer">
+              <button class="btn-ghost" id="prevQuizBtn" onclick="prevQuizQuestion()">← Previous</button>
+              <button class="btn-primary" id="nextQuizBtn" onclick="nextQuizQuestion()">Next Question →</button>
+            </div>
+          </div>
+
+          <!-- Certificate Modal (Shown upon completing quiz) -->
+          <div class="card glass-card certificate-card hidden" id="certificateCard">
+            <div class="cert-ribbon">🏆 Certified</div>
+            <h2>Certificate of Achievement</h2>
+            <p>This recognizes successful completion of the</p>
+            <h3 class="cert-course-name" id="certCourseName">Advanced AI & Neural Networks Benchmark</h3>
+            <div class="cert-score-box">
+              <span>Final Score:</span>
+              <strong id="certFinalScore">100%</strong>
+            </div>
+            <p class="cert-date" id="certDate">Issued: August 2026</p>
+            <button class="btn-primary" onclick="restartQuiz()">↺ Retake Quiz</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESOURCE VAULT -->
+    <section class="tab-view" id="tab-vault">
+      <div class="container">
+        <div class="section-toolbar">
+          <div>
+            <h2 class="section-title">📑 Resource & Cheatsheet Vault</h2>
+            <p class="section-desc">Downloadable reference guides, formula sheets, and architecture blueprints.</p>
+          </div>
+          <div class="search-mini">
+            <input type="text" id="vaultSearch" placeholder="Filter cheatsheets..." oninput="filterVault(this.value)">
+          </div>
+        </div>
+
+        <div class="vault-grid" id="vaultGrid">
+          <!-- Rendered via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CAREER PATHWAYS -->
+    <section class="tab-view" id="tab-pathways">
+      <div class="container">
+        <div class="section-toolbar">
+          <div>
+            <h2 class="section-title">🚀 Engineering Career Roadmaps</h2>
+            <p class="section-desc">Step-by-step milestones to land top-tier technical roles in industry.</p>
+          </div>
+        </div>
+
+        <div class="pathways-grid">
+          
+          <!-- Pathway 1: AI Engineer -->
+          <div class="card glass-card pathway-card">
+            <div class="pathway-header">
+              <div class="pathway-icon">🤖</div>
+              <div>
+                <h3>AI & LLM Systems Engineer</h3>
+                <span class="badge-emerald">High Demand</span>
+              </div>
+            </div>
+            <p class="pathway-desc">Specialize in fine-tuning, RAG memory systems, autonomous agents, and neuromorphic SNN models.</p>
+            <div class="pathway-steps">
+              <div class="p-step done"><span>1</span> Linear Algebra & PyTorch Basics</div>
+              <div class="p-step done"><span>2</span> Transformers & Attention Mechanisms</div>
+              <div class="p-step active"><span>3</span> LLM Memory Management (FAMM) & Context Caching</div>
+              <div class="p-step"><span>4</span> Distributed Model Training & Quantization</div>
+            </div>
+          </div>
+
+          <!-- Pathway 2: Cloud Architect -->
+          <div class="card glass-card pathway-card">
+            <div class="pathway-header">
+              <div class="pathway-icon">☁️</div>
+              <div>
+                <h3>Cloud Security & DevOps Architect</h3>
+                <span class="badge-purple">Core Infrastructure</span>
+              </div>
+            </div>
+            <p class="pathway-desc">Design fault-tolerant distributed storage, AES encryption, Kubernetes clusters, and zero-trust policies.</p>
+            <div class="pathway-steps">
+              <div class="p-step done"><span>1</span> Linux Kernels, Networking & Protocols</div>
+              <div class="p-step done"><span>2</span> Docker Containerization & Microservices</div>
+              <div class="p-step active"><span>3</span> Distributed HDFS & AES-256 Storage</div>
+              <div class="p-step"><span>4</span> Multi-Cloud Orchestration & CI/CD Pipelines</div>
+            </div>
+          </div>
+
+          <!-- Pathway 3: Full Stack Systems Specialist -->
+          <div class="card glass-card pathway-card">
+            <div class="pathway-header">
+              <div class="pathway-icon">💻</div>
+              <div>
+                <h3>Full-Stack & Systems Specialist</h3>
+                <span class="badge-cyan">Full Lifecycle</span>
+              </div>
+            </div>
+            <p class="pathway-desc">Architect performant web applications, low-latency APIs, database indexes, and embedded IoT controllers.</p>
+            <div class="pathway-steps">
+              <div class="p-step done"><span>1</span> Modern React & Next.js Architecture</div>
+              <div class="p-step done"><span>2</span> High-Throughput Node.js / Express APIs</div>
+              <div class="p-step active"><span>3</span> SQL Optimization, B-Trees & Redis Caching</div>
+              <div class="p-step"><span>4</span> Embedded Hardware Integration (C++ / RFID)</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Course Details & Module Syllabus -->
+  <div class="modal-overlay hidden" id="courseModal" onclick="closeCourseModal(event)">
+    <div class="modal-card glass-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-category" id="modalCategory">Track</span>
+          <h2 id="modalTitle">Course Title</h2>
+        </div>
+        <button class="modal-close" onclick="closeCourseModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc" id="modalDesc">Detailed description...</p>
+        
+        <div class="modal-meta-grid">
+          <div class="m-meta-item"><span>Duration:</span> <strong id="modalDuration">8 Weeks</strong></div>
+          <div class="m-meta-item"><span>Level:</span> <strong id="modalLevel">Intermediate</strong></div>
+          <div class="m-meta-item"><span>Lectures:</span> <strong id="modalLectures">24 Modules</strong></div>
+          <div class="m-meta-item"><span>Certificate:</span> <strong>Verified</strong></div>
+        </div>
+
+        <h4 class="syllabus-heading">Curriculum Syllabus:</h4>
+        <ul class="syllabus-list" id="modalSyllabus">
+          <!-- Syllabus items rendered via app.js -->
+        </ul>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeCourseModal()">Close</button>
+        <button class="btn-primary" id="modalEnrollBtn" onclick="enrollCurrentCourse()">⚡ Enroll in Track (Free)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-title">Edu<span class="gradient-text">Net</span></span>
+        <p>An open educational platform for engineers, computer scientists, and AI researchers.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://suyashvakhariya.in" target="_blank">Suyash Vakhariya Portfolio</a>
+        <a href="https://github.com/Izumi6/edunet" target="_blank">GitHub Source</a>
+        <a href="https://linkedin.com/in/suyashvakhariya" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
