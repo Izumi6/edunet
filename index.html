@@ -4,29 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EduNet — Next-Gen Engineering & AI Learning Ecosystem</title>
-  <meta name="description" content="EduNet is an open-access engineering learning platform with interactive AI curricula, code playground, algorithm visualizers, AI study copilot, and certified skill quizzes.">
+  <meta name="description" content="EduNet is an open-access engineering learning platform with interactive AI curricula, code playground, algorithm visualizers, AI study copilot, and certified skill benchmarks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Background Animated Lime Glow & Noise/Grid Texture -->
-  <div class="bg-noise"></div>
-  <div class="bg-grid"></div>
-  <div class="bg-glow lime-glow-1"></div>
-  <div class="bg-glow lime-glow-2"></div>
-  <div class="bg-glow lime-glow-3"></div>
+  <!-- Ambient Lime Mesh & Glow Lights -->
+  <div class="mesh-bg"></div>
+  <div class="mesh-orb orb-1"></div>
+  <div class="mesh-orb orb-2"></div>
+  <div class="mesh-orb orb-3"></div>
 
-  <!-- Top Navigation Bar -->
+  <!-- Top Sticky Navigation Bar -->
   <header class="top-nav">
     <div class="nav-container">
       <a href="#" class="brand">
         <div class="brand-badge">⚡</div>
         <div class="brand-text">
-          <span class="brand-title">Edu<span class="gradient-lime-text">Net</span></span>
-          <span class="brand-tag">v3.0 Lime</span>
+          <span class="brand-title">Edu<span class="lime-text">Net</span></span>
+          <span class="brand-pill">v3.0 Pro</span>
         </div>
       </a>
       
@@ -40,14 +39,20 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="sound-toggle-btn" id="ambientSoundBtn" title="Toggle Lo-Fi Study Ambience">
-          <span id="soundIcon">🎧</span> <span class="hide-mobile">Study Sound</span>
+        <!-- Interactive Study Sound Controller -->
+        <button class="sound-toggle-btn" id="ambientSoundBtn" onclick="toggleAudioSound()" title="Toggle Focus Soundscape">
+          <div class="sound-wave-icon" id="soundWaveIcon">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="sound-label" id="soundStatusLabel">Study Sound</span>
         </button>
-        <div class="user-pill" id="userPill">
+
+        <div class="user-pill">
           <span class="user-avatar">S</span>
           <span class="user-name">Suyash</span>
         </div>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation" onclick="toggleMobileMenu()">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -68,14 +73,14 @@
   <header class="hero-section">
     <div class="hero-container">
       <div class="hero-badge">
-        <span class="pulse-dot"></span> Next-Gen Computer Science & AI Platform
+        <span class="pulse-dot"></span> Open-Access Engineering & AI Academy
       </div>
       <h1 class="hero-title">
-        The Future of Engineering<br>
-        <span class="gradient-lime-hero">Education & AI Systems</span>
+        Master Computer Science &<br>
+        <span class="hero-gradient-title">Artificial Intelligence</span>
       </h1>
       <p class="hero-desc">
-        Explore interactive curricula, instant AI concept breakdowns, live algorithm visualizers, code compilation sandboxes, and verified industry skill benchmarks.
+        Curated engineering curricula, instant AI concept breakdowns, live algorithm visualizers, code execution sandboxes, and verified industry skill benchmarks.
       </p>
 
       <!-- Global Search Bar -->
@@ -94,17 +99,17 @@
         <div class="metric-divider"></div>
         <div class="metric-item">
           <span class="metric-value">5.2k+</span>
-          <span class="metric-label">Enrolled Learners</span>
+          <span class="metric-label">Active Learners</span>
         </div>
         <div class="metric-divider"></div>
         <div class="metric-item">
-          <span class="metric-value">99.1%</span>
-          <span class="metric-label">Benchmark Rating</span>
+          <span class="metric-value">99.2%</span>
+          <span class="metric-label">Positive Feedback</span>
         </div>
         <div class="metric-divider"></div>
         <div class="metric-item">
-          <span class="metric-value">Zero</span>
-          <span class="metric-label">Cost / Open Source</span>
+          <span class="metric-value">100%</span>
+          <span class="metric-label">Free & Open Source</span>
         </div>
       </div>
     </div>
@@ -146,7 +151,7 @@
         <div class="copilot-layout">
           
           <!-- Left: Prompt Generator & Quick Presets -->
-          <div class="card frosted-card copilot-sidebar">
+          <div class="card white-card copilot-sidebar">
             <div class="card-header">
               <h3>🤖 AI Engineering Copilot</h3>
               <span class="badge-lime">Instant Recall</span>
@@ -174,7 +179,7 @@
           </div>
 
           <!-- Right: Interactive Output Stage -->
-          <div class="card frosted-card copilot-stage">
+          <div class="card white-card copilot-stage">
             <div class="card-header flex-between">
               <div class="header-with-icon">
                 <span class="status-indicator-dot"></span>
@@ -198,7 +203,7 @@
         <div class="playground-layout">
           
           <!-- Code Editor Panel -->
-          <div class="card frosted-card editor-panel">
+          <div class="card white-card editor-panel">
             <div class="editor-header">
               <div class="editor-lang-selector">
                 <button class="lang-btn active" data-lang="python" onclick="switchPlaygroundLang('python')">🐍 Python (ML/AI)</button>
@@ -214,7 +219,7 @@
           </div>
 
           <!-- Output Terminal Panel -->
-          <div class="card frosted-card terminal-panel">
+          <div class="card white-card terminal-panel">
             <div class="terminal-header">
               <div class="terminal-traffic-lights">
                 <span class="t-dot red"></span>
@@ -237,7 +242,7 @@
         <div class="sandbox-layout">
           
           <!-- Left: Algorithm Selector & Controls -->
-          <div class="card frosted-card sandbox-controls">
+          <div class="card white-card sandbox-controls">
             <div class="card-header">
               <h3>⚡ Algo Visualizer</h3>
               <span class="badge-lime">Step-by-Step</span>
@@ -277,7 +282,7 @@
           </div>
 
           <!-- Right: Visual Display Canvas -->
-          <div class="card frosted-card sandbox-display">
+          <div class="card white-card sandbox-display">
             <div class="card-header flex-between">
               <h3 id="visualizerTitle">Binary Search (Logarithmic Range Splitting)</h3>
               <span class="step-indicator" id="stepIndicator">Step: 0</span>
@@ -313,7 +318,7 @@
       <div class="container">
         <div class="quiz-wrapper">
           
-          <div class="card frosted-card quiz-card" id="quizContainer">
+          <div class="card white-card quiz-card" id="quizContainer">
             <div class="quiz-header">
               <div class="quiz-badge" id="quizTopicBadge">Artificial Intelligence</div>
               <span class="quiz-progress-text" id="quizProgressText">Question 1 of 5</span>
@@ -343,7 +348,7 @@
           </div>
 
           <!-- Certificate Modal (Shown upon completing quiz) -->
-          <div class="card frosted-card certificate-card hidden" id="certificateCard">
+          <div class="card white-card certificate-card hidden" id="certificateCard">
             <div class="cert-ribbon">🏆 Certified</div>
             <h2>Certificate of Achievement</h2>
             <p>This certifies high-distinction completion of the</p>
@@ -383,7 +388,7 @@
 
   <!-- Modal Course Details & Module Syllabus -->
   <div class="modal-overlay hidden" id="courseModal" onclick="closeCourseModal(event)">
-    <div class="modal-card frosted-card" onclick="event.stopPropagation()">
+    <div class="modal-card white-card" onclick="event.stopPropagation()">
       <div class="modal-header">
         <div class="modal-title-group">
           <span class="modal-category" id="modalCategory">Track</span>
@@ -419,7 +424,7 @@
   <footer class="app-footer">
     <div class="footer-container">
       <div class="footer-brand">
-        <span class="brand-title">Edu<span class="gradient-lime-text">Net</span></span>
+        <span class="brand-title">Edu<span class="lime-text">Net</span></span>
         <p>An open-access engineering learning ecosystem built for software engineers and AI researchers.</p>
       </div>
       <div class="footer-links">

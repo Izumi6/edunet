@@ -15,6 +15,7 @@ let algoAnimationTimeout = null;
 // Web Audio API ambient state
 let audioCtx = null;
 let activeSoundNode = null;
+let activeToneNode = null;
 let isSoundPlaying = false;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -25,11 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initAlgoSandbox();
   initQuiz();
   initVault();
-  initAudio();
 });
 
 // =========================================================
-// NAVIGATION
+// NAVIGATION & MOBILE
 // =========================================================
 function initNavigation() {
   const tabs = document.querySelectorAll('.nav-tab');
@@ -41,15 +41,15 @@ function initNavigation() {
       const targetId = `tab-${tab.dataset.tab}`;
       document.querySelectorAll('.tab-view').forEach(tv => tv.classList.remove('active'));
       document.getElementById(targetId)?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
-
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  mobileBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('open');
-  });
 }
+
+window.toggleMobileMenu = function() {
+  const menu = document.getElementById('mobileMenu');
+  menu?.classList.toggle('open');
+};
 
 window.switchMobileTab = function(tabName) {
   document.querySelectorAll('.nav-tab').forEach(t => {
@@ -58,6 +58,7 @@ window.switchMobileTab = function(tabName) {
   document.querySelectorAll('.tab-view').forEach(tv => tv.classList.remove('active'));
   document.getElementById(`tab-${tabName}`)?.classList.add('active');
   document.getElementById('mobileMenu')?.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 // =========================================================
@@ -98,7 +99,7 @@ function renderCourses(searchQuery = '') {
   badge.textContent = `${filtered.length} Tracks`;
 
   grid.innerHTML = filtered.map(course => `
-    <div class="card course-card frosted-card" onclick="openCourseModal('${course.id}')">
+    <div class="card course-card white-card" onclick="openCourseModal('${course.id}')">
       <div>
         <div class="course-header">
           <div class="course-icon-badge">${course.icon}</div>
@@ -192,19 +193,19 @@ window.submitCustomCopilotQuery = function() {
   const titleEl = document.getElementById('copilotResponseTitle');
   const bodyEl = document.getElementById('copilotResponseBody');
 
-  titleEl.textContent = `💡 AI Analysis: ${input}`;
+  titleEl.textContent = `💡 AI Concept Synthesis: ${input}`;
   bodyEl.innerHTML = `
-    <p><strong>Synthesizing response for:</strong> <em>"${escapeHtml(input)}"</em>...</p>
-    <h4>Executive Concept Summary</h4>
-    <p>In modern computer science and AI architecture, <strong>${escapeHtml(input)}</strong> represents an essential paradigm for building high-performance systems with bounded complexity and verified invariants.</p>
-    <h4>Key Architectural Pillars:</h4>
+    <p><strong>Executive Concept Breakdown for:</strong> <em>"${escapeHtml(input)}"</em></p>
+    <h4>1. Fundamental Core Principle</h4>
+    <p>In modern computer science and AI architecture, <strong>${escapeHtml(input)}</strong> represents an essential paradigm for designing robust, deterministic systems with verified asymptotic complexity.</p>
+    <h4>2. Architectural Guarantees & Trade-Offs:</h4>
     <ul>
-      <li><strong>Deterministic Correctness:</strong> Guarantees mathematically bounded state transitions under peak load.</li>
-      <li><strong>Time & Space Trade-offs:</strong> Balances $O(\\log N)$ vs $O(N)$ execution boundaries with caching primitives.</li>
-      <li><strong>Fault Tolerance & Resilience:</strong> Implements self-healing error recovery and transaction safety.</li>
+      <li><strong>Deterministic Invariants:</strong> Preserves state consistency even under peak concurrent loads.</li>
+      <li><strong>Asymptotic Complexity:</strong> Minimizes compute footprint with $O(\\log N)$ indexing and dynamic caching.</li>
+      <li><strong>Fault Tolerance & Recovery:</strong> Enables continuous operation through distributed redundancy.</li>
     </ul>
-    <h4>Production Implementation Guideline:</h4>
-    <pre>// Example System Pattern for ${escapeHtml(input)}
+    <h4>3. Production Code Pattern:</h4>
+    <pre>// Reference Architectural Pattern for ${escapeHtml(input)}
 class ProductionSystemHandler {
   async processTask(payload) {
     const validated = await this.verifyInvariants(payload);
@@ -260,11 +261,9 @@ Total Spikes Generated: 12 across 50ms
 Process finished with exit code 0 (Execution time: 1.42ms)`;
     } else if (currentPlaygroundLang === 'javascript') {
       try {
-        // Safe console output capture
         let logs = [];
         const originalLog = console.log;
         console.log = (...args) => logs.push(args.join(' '));
-        // Execute template safely
         eval(code);
         console.log = originalLog;
         terminal.textContent += logs.join('\n') + '\n\nProcess finished with exit code 0 (Execution time: 0.85ms)';
@@ -378,7 +377,7 @@ function runBinarySearchStep(low, high, target, step) {
       renderAlgoStage(-1, mid, low, high);
       logTerminal(`🎯 Found key ${target} at index ${mid}! O(log n) completed in ${step} steps.`);
       document.getElementById('algoStatusText').textContent = `Found at Index ${mid}!`;
-      document.getElementById('algoStatusText').style.color = 'var(--lime-bright)';
+      document.getElementById('algoStatusText').style.color = 'var(--lime-dark)';
     } else if (algoData[mid] < target) {
       logTerminal(`[Step ${step}] ${algoData[mid]} < ${target}. Discarding left half [${low}..${mid}].`);
       runBinarySearchStep(mid + 1, high, target, step + 1);
@@ -392,7 +391,7 @@ function runBinarySearchStep(low, high, target, step) {
 function runGenericSortStep(i, step) {
   if (i >= algoData.length) {
     document.getElementById('algoStatusText').textContent = 'Completed!';
-    document.getElementById('algoStatusText').style.color = 'var(--lime-bright)';
+    document.getElementById('algoStatusText').style.color = 'var(--lime-dark)';
     renderAlgoStage(-1, -1);
     return;
   }
@@ -407,7 +406,7 @@ window.resetAlgorithm = function() {
   if (algoAnimationTimeout) clearTimeout(algoAnimationTimeout);
   document.getElementById('stepIndicator').textContent = 'Step: 0';
   document.getElementById('algoStatusText').textContent = 'Ready';
-  document.getElementById('algoStatusText').style.color = 'var(--lime-bright)';
+  document.getElementById('algoStatusText').style.color = 'var(--lime-dark)';
   renderAlgoStage();
 };
 
@@ -528,7 +527,7 @@ function renderVault(filter = '') {
   }
 
   grid.innerHTML = items.map(res => `
-    <div class="card vault-card frosted-card">
+    <div class="card vault-card white-card">
       <div>
         <div class="vault-header">
           <span class="vault-tag">${res.tag}</span>
@@ -539,7 +538,7 @@ function renderVault(filter = '') {
       </div>
       <div class="vault-footer">
         <span class="vault-category">${res.category}</span>
-        <button class="btn-vault-download" onclick="downloadVaultResource('${escapeHtml(res.title)}')">📥 Download PDF</button>
+        <button class="btn-vault-download" onclick="downloadVaultResource('${escapeHtml(res.title)}')">📥 Download Reference</button>
       </div>
     </div>
   `).join('');
@@ -550,26 +549,28 @@ window.filterVault = function(val) {
 };
 
 window.downloadVaultResource = function(title) {
-  alert(`📥 Starting download for: "${title}"\nOffline reference guide package generated.`);
+  alert(`📥 Starting download for: "${title}"\nOffline reference guide package ready.`);
 };
 
 // =========================================================
-// AMBIENT SOUND GENERATOR (WEB AUDIO API)
+// RELIABLE WEB AUDIO SYNTHESIZER (LO-FI FOCUS SOUNDSCAPE)
 // =========================================================
-function initAudio() {
+window.toggleAudioSound = function() {
   const btn = document.getElementById('ambientSoundBtn');
-  btn?.addEventListener('click', () => {
-    if (!isSoundPlaying) {
-      startAmbientSound();
-      btn.classList.add('active');
-      isSoundPlaying = true;
-    } else {
-      stopAmbientSound();
-      btn.classList.remove('active');
-      isSoundPlaying = false;
-    }
-  });
-}
+  const label = document.getElementById('soundStatusLabel');
+
+  if (!isSoundPlaying) {
+    startSoothingSoundscape();
+    btn.classList.add('active');
+    label.textContent = 'Playing Lo-Fi Focus';
+    isSoundPlaying = true;
+  } else {
+    stopSoothingSoundscape();
+    btn.classList.remove('active');
+    label.textContent = 'Study Sound';
+    isSoundPlaying = false;
+  }
+};
 
 function getAudioContext() {
   if (!audioCtx) {
@@ -581,36 +582,56 @@ function getAudioContext() {
   return audioCtx;
 }
 
-function startAmbientSound() {
+function startSoothingSoundscape() {
   const ctx = getAudioContext();
+
+  // Layer 1: Soothing pink/brown noise rain
   const bufferSize = ctx.sampleRate * 2;
   const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const output = noiseBuffer.getChannelData(0);
+  let lastOut = 0.0;
   for (let i = 0; i < bufferSize; i++) {
-    output[i] = (Math.random() * 2 - 1) * 0.035;
+    const white = Math.random() * 2 - 1;
+    // Brown noise filter integration
+    output[i] = (lastOut + (0.02 * white)) / 1.02;
+    lastOut = output[i];
+    output[i] *= 0.18; // Safe soft listening volume
   }
 
   const whiteNoise = ctx.createBufferSource();
   whiteNoise.buffer = noiseBuffer;
   whiteNoise.loop = true;
 
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.setValueAtTime(650, ctx.currentTime);
+  const lowpass = ctx.createBiquadFilter();
+  lowpass.type = 'lowpass';
+  lowpass.frequency.setValueAtTime(500, ctx.currentTime);
 
-  whiteNoise.connect(filter);
-  filter.connect(ctx.destination);
+  whiteNoise.connect(lowpass);
+  lowpass.connect(ctx.destination);
   whiteNoise.start();
   activeSoundNode = whiteNoise;
-  document.getElementById('soundIcon').textContent = '🌧️';
+
+  // Layer 2: 432Hz harmonic soothing focus tone
+  const toneOsc = ctx.createOscillator();
+  const toneGain = ctx.createGain();
+  toneOsc.type = 'sine';
+  toneOsc.frequency.setValueAtTime(432, ctx.currentTime);
+  toneGain.gain.setValueAtTime(0.015, ctx.currentTime); // very subtle
+  toneOsc.connect(toneGain);
+  toneGain.connect(ctx.destination);
+  toneOsc.start();
+  activeToneNode = toneOsc;
 }
 
-function stopAmbientSound() {
+function stopSoothingSoundscape() {
   if (activeSoundNode) {
     try { activeSoundNode.stop(); activeSoundNode.disconnect(); } catch (e) {}
     activeSoundNode = null;
   }
-  document.getElementById('soundIcon').textContent = '🎧';
+  if (activeToneNode) {
+    try { activeToneNode.stop(); activeToneNode.disconnect(); } catch (e) {}
+    activeToneNode = null;
+  }
 }
 
 // Utility
