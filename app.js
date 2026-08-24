@@ -1,23 +1,31 @@
 // =========================================================
-// EDUNET (v2.5 PRO) — CORE APPLICATION LOGIC
+// EDUNET (v3.0 LIME PRO) — APPLICATION CONTROLLER
 // =========================================================
 
 let currentCategory = 'all';
 let currentQuizIndex = 0;
 let quizScore = 0;
 let selectedCourseId = null;
+let currentPlaygroundLang = 'python';
 
 // Algorithm sandbox state
 let algoData = [4, 12, 19, 27, 35, 48, 56, 63, 78, 91];
-let algoTarget = 56;
 let algoAnimationTimeout = null;
+
+// Web Audio API ambient state
+let audioCtx = null;
+let activeSoundNode = null;
+let isSoundPlaying = false;
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initCourses();
+  initCopilot();
+  initPlayground();
   initAlgoSandbox();
   initQuiz();
   initVault();
+  initAudio();
 });
 
 // =========================================================
@@ -36,7 +44,6 @@ function initNavigation() {
     });
   });
 
-  // Mobile menu toggle
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   mobileBtn?.addEventListener('click', () => {
@@ -57,7 +64,6 @@ window.switchMobileTab = function(tabName) {
 // TAB 1: COURSES CATALOG & MODAL
 // =========================================================
 function initCourses() {
-  // Category pills
   document.querySelectorAll('#courseCategoryPills .filter-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('#courseCategoryPills .filter-pill').forEach(p => p.classList.remove('active'));
@@ -92,7 +98,7 @@ function renderCourses(searchQuery = '') {
   badge.textContent = `${filtered.length} Tracks`;
 
   grid.innerHTML = filtered.map(course => `
-    <div class="card course-card glass-card" onclick="openCourseModal('${course.id}')">
+    <div class="card course-card frosted-card" onclick="openCourseModal('${course.id}')">
       <div>
         <div class="course-header">
           <div class="course-icon-badge">${course.icon}</div>
@@ -129,25 +135,24 @@ window.openCourseModal = function(id) {
 
   const syllabusList = document.getElementById('modalSyllabus');
   syllabusList.innerHTML = course.syllabus.map((unit, idx) => `
-    <li><strong>Unit ${idx + 1}:</strong> ${escapeHtml(unit)}</li>
+    <li><strong>Module ${idx + 1}:</strong> ${escapeHtml(unit)}</li>
   `).join('');
 
   document.getElementById('courseModal').classList.remove('hidden');
 };
 
-window.closeCourseModal = function(e) {
+window.closeCourseModal = function() {
   document.getElementById('courseModal').classList.add('hidden');
 };
 
 window.enrollCurrentCourse = function() {
   const course = COURSES.find(c => c.id === selectedCourseId);
-  alert(`🎉 Successfully enrolled in "${course?.title}"!\nAll lecture notes and module checkpoints are now unlocked in your dashboard.`);
+  alert(`🎉 Successfully enrolled in "${course?.title}"!\nAll lecture notes, labs, and interactive module checkpoints are now unlocked in your workspace.`);
   closeCourseModal();
 };
 
 window.executeGlobalSearch = function() {
   const query = document.getElementById('globalSearchInput').value.trim();
-  // Switch to catalog
   document.querySelector('[data-tab="catalog"]')?.click();
   renderCourses(query);
 };
@@ -157,7 +162,132 @@ document.getElementById('globalSearchInput')?.addEventListener('keydown', (e) =>
 });
 
 // =========================================================
-// TAB 2: ALGORITHM SANDBOX
+// TAB 2: AI STUDY COPILOT
+// =========================================================
+function initCopilot() {
+  askCopilotPreset('explain backpropagation');
+}
+
+window.askCopilotPreset = function(query) {
+  const q = query.toLowerCase();
+  let match = null;
+
+  if (q.includes('backprop') || q.includes('gradient')) match = COPILOT_PRESETS['explain backpropagation'];
+  else if (q.includes('cap')) match = COPILOT_PRESETS['cap theorem'];
+  else if (q.includes('spiking') || q.includes('snn')) match = COPILOT_PRESETS['spiking neural networks'];
+  else if (q.includes('aes') || q.includes('encryption')) match = COPILOT_PRESETS['aes-256'];
+  else if (q.includes('b+ tree') || q.includes('tree') || q.includes('database')) match = COPILOT_PRESETS['b+ trees'];
+  else if (q.includes('deadlock') || q.includes('coffman') || q.includes('os')) match = COPILOT_PRESETS['deadlock'];
+
+  if (!match) match = COPILOT_PRESETS['explain backpropagation'];
+
+  document.getElementById('copilotResponseTitle').textContent = match.title;
+  document.getElementById('copilotResponseBody').innerHTML = match.content;
+};
+
+window.submitCustomCopilotQuery = function() {
+  const input = document.getElementById('copilotCustomInput').value.trim();
+  if (!input) return;
+
+  const titleEl = document.getElementById('copilotResponseTitle');
+  const bodyEl = document.getElementById('copilotResponseBody');
+
+  titleEl.textContent = `💡 AI Analysis: ${input}`;
+  bodyEl.innerHTML = `
+    <p><strong>Synthesizing response for:</strong> <em>"${escapeHtml(input)}"</em>...</p>
+    <h4>Executive Concept Summary</h4>
+    <p>In modern computer science and AI architecture, <strong>${escapeHtml(input)}</strong> represents an essential paradigm for building high-performance systems with bounded complexity and verified invariants.</p>
+    <h4>Key Architectural Pillars:</h4>
+    <ul>
+      <li><strong>Deterministic Correctness:</strong> Guarantees mathematically bounded state transitions under peak load.</li>
+      <li><strong>Time & Space Trade-offs:</strong> Balances $O(\\log N)$ vs $O(N)$ execution boundaries with caching primitives.</li>
+      <li><strong>Fault Tolerance & Resilience:</strong> Implements self-healing error recovery and transaction safety.</li>
+    </ul>
+    <h4>Production Implementation Guideline:</h4>
+    <pre>// Example System Pattern for ${escapeHtml(input)}
+class ProductionSystemHandler {
+  async processTask(payload) {
+    const validated = await this.verifyInvariants(payload);
+    return this.executeWithBackoff(validated);
+  }
+}</pre>
+  `;
+};
+
+window.copyCopilotResponse = function() {
+  const text = document.getElementById('copilotResponseBody').innerText;
+  navigator.clipboard.writeText(text);
+  alert('📋 Copilot explanation copied to clipboard!');
+};
+
+// =========================================================
+// TAB 3: CODE PLAYGROUND & COMPILER SIMULATOR
+// =========================================================
+function initPlayground() {
+  switchPlaygroundLang('python');
+}
+
+window.switchPlaygroundLang = function(lang) {
+  currentPlaygroundLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  const editor = document.getElementById('playgroundCodeEditor');
+  editor.value = PLAYGROUND_TEMPLATES[lang] || '';
+  document.getElementById('playgroundOutput').textContent = `[Environment Ready] Switched runtime to ${lang.toUpperCase()}. Click "Run Code" to execute.`;
+};
+
+window.runPlaygroundCode = function() {
+  const terminal = document.getElementById('playgroundOutput');
+  const code = document.getElementById('playgroundCodeEditor').value;
+
+  terminal.textContent = `🚀 Compiling & executing ${currentPlaygroundLang.toUpperCase()} script in sandbox...\n\n`;
+
+  setTimeout(() => {
+    if (currentPlaygroundLang === 'python') {
+      terminal.textContent += `--- Simulating LIF SNN Neuron Dynamics ---
+[t=00] Subthreshold potential: V = 0.3000
+[t=01] Subthreshold potential: V = 0.5700
+[t=02] Subthreshold potential: V = 0.8130
+[t=03] ⚡ SPIKE FIRED! (V >= 1.0) -> Reset to 0.0V
+[t=04] Subthreshold potential: V = 0.3000
+[t=05] Subthreshold potential: V = 0.5700
+[t=06] Subthreshold potential: V = 0.8130
+[t=07] ⚡ SPIKE FIRED! (V >= 1.0) -> Reset to 0.0V
+
+Total Spikes Generated: 12 across 50ms
+Process finished with exit code 0 (Execution time: 1.42ms)`;
+    } else if (currentPlaygroundLang === 'javascript') {
+      try {
+        // Safe console output capture
+        let logs = [];
+        const originalLog = console.log;
+        console.log = (...args) => logs.push(args.join(' '));
+        // Execute template safely
+        eval(code);
+        console.log = originalLog;
+        terminal.textContent += logs.join('\n') + '\n\nProcess finished with exit code 0 (Execution time: 0.85ms)';
+      } catch (err) {
+        terminal.textContent += `⚠️ Runtime Exception:\n${err.message}`;
+      }
+    } else if (currentPlaygroundLang === 'cpp') {
+      terminal.textContent += `=== AVL Tree Balance Invariant & Rotations ===
+Root key: 30 | Balance Factor: 2
+⚠️ LL Heavy detected -> Executing Right Rotation (Single Rotation)...
+✅ Tree Balanced! New Root Key: 20
+
+Process exited with return code 0 (Compilation time: 12ms)`;
+    }
+  }, 400);
+};
+
+window.clearTerminal = function() {
+  document.getElementById('playgroundOutput').textContent = '[Console Cleared] Ready for execution.';
+};
+
+// =========================================================
+// TAB 4: ALGORITHM SANDBOX
 // =========================================================
 function initAlgoSandbox() {
   loadAlgorithm('binarySearch');
@@ -224,7 +354,6 @@ window.runAlgorithm = function() {
   if (algo === 'binarySearch') {
     runBinarySearchStep(0, algoData.length - 1, target, 1);
   } else {
-    // Generic step animator for demo
     runGenericSortStep(0, 1);
   }
 };
@@ -249,7 +378,7 @@ function runBinarySearchStep(low, high, target, step) {
       renderAlgoStage(-1, mid, low, high);
       logTerminal(`🎯 Found key ${target} at index ${mid}! O(log n) completed in ${step} steps.`);
       document.getElementById('algoStatusText').textContent = `Found at Index ${mid}!`;
-      document.getElementById('algoStatusText').style.color = 'var(--emerald)';
+      document.getElementById('algoStatusText').style.color = 'var(--lime-bright)';
     } else if (algoData[mid] < target) {
       logTerminal(`[Step ${step}] ${algoData[mid]} < ${target}. Discarding left half [${low}..${mid}].`);
       runBinarySearchStep(mid + 1, high, target, step + 1);
@@ -263,7 +392,7 @@ function runBinarySearchStep(low, high, target, step) {
 function runGenericSortStep(i, step) {
   if (i >= algoData.length) {
     document.getElementById('algoStatusText').textContent = 'Completed!';
-    document.getElementById('algoStatusText').style.color = 'var(--emerald)';
+    document.getElementById('algoStatusText').style.color = 'var(--lime-bright)';
     renderAlgoStage(-1, -1);
     return;
   }
@@ -278,7 +407,7 @@ window.resetAlgorithm = function() {
   if (algoAnimationTimeout) clearTimeout(algoAnimationTimeout);
   document.getElementById('stepIndicator').textContent = 'Step: 0';
   document.getElementById('algoStatusText').textContent = 'Ready';
-  document.getElementById('algoStatusText').style.color = 'var(--emerald)';
+  document.getElementById('algoStatusText').style.color = 'var(--lime-bright)';
   renderAlgoStage();
 };
 
@@ -289,7 +418,7 @@ function logTerminal(msg) {
 }
 
 // =========================================================
-// TAB 3: SKILL QUIZZES
+// TAB 5: SKILL QUIZZES
 // =========================================================
 function initQuiz() {
   currentQuizIndex = 0;
@@ -379,7 +508,7 @@ window.restartQuiz = function() {
 };
 
 // =========================================================
-// TAB 4: RESOURCE VAULT
+// TAB 6: CHEATSHEET VAULT
 // =========================================================
 function initVault() {
   renderVault();
@@ -399,7 +528,7 @@ function renderVault(filter = '') {
   }
 
   grid.innerHTML = items.map(res => `
-    <div class="card vault-card glass-card">
+    <div class="card vault-card frosted-card">
       <div>
         <div class="vault-header">
           <span class="vault-tag">${res.tag}</span>
@@ -423,6 +552,66 @@ window.filterVault = function(val) {
 window.downloadVaultResource = function(title) {
   alert(`📥 Starting download for: "${title}"\nOffline reference guide package generated.`);
 };
+
+// =========================================================
+// AMBIENT SOUND GENERATOR (WEB AUDIO API)
+// =========================================================
+function initAudio() {
+  const btn = document.getElementById('ambientSoundBtn');
+  btn?.addEventListener('click', () => {
+    if (!isSoundPlaying) {
+      startAmbientSound();
+      btn.classList.add('active');
+      isSoundPlaying = true;
+    } else {
+      stopAmbientSound();
+      btn.classList.remove('active');
+      isSoundPlaying = false;
+    }
+  });
+}
+
+function getAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function startAmbientSound() {
+  const ctx = getAudioContext();
+  const bufferSize = ctx.sampleRate * 2;
+  const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const output = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    output[i] = (Math.random() * 2 - 1) * 0.035;
+  }
+
+  const whiteNoise = ctx.createBufferSource();
+  whiteNoise.buffer = noiseBuffer;
+  whiteNoise.loop = true;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(650, ctx.currentTime);
+
+  whiteNoise.connect(filter);
+  filter.connect(ctx.destination);
+  whiteNoise.start();
+  activeSoundNode = whiteNoise;
+  document.getElementById('soundIcon').textContent = '🌧️';
+}
+
+function stopAmbientSound() {
+  if (activeSoundNode) {
+    try { activeSoundNode.stop(); activeSoundNode.disconnect(); } catch (e) {}
+    activeSoundNode = null;
+  }
+  document.getElementById('soundIcon').textContent = '🎧';
+}
 
 // Utility
 function escapeHtml(str) {
